@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:background="#FAF6F1">
+
+    <!-- Header estilo 4 Brothers (blanco con sombra) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_driver_header_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Deep Fisgoneo — Chofer"
+                android:textSize="14sp"
+                android:textColor="#3B2010"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_driver_route_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cargando ruta..."
+                android:textSize="11sp"
+                android:textColor="#A08060"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/tv_driver_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Sin ubicación GPS"
+                android:textSize="10sp"
+                android:textColor="#FF6D00"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <!-- Botón cerrar sesión (estilo botón primario) -->
+        <Button
+            android:id="@+id/btn_driver_logout"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Salir"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#5C3317"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            app:cornerRadius="18dp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="#D4BC9A" />
+
+    <!-- Banner de alertas -->
+    <TextView
+        android:id="@+id/tv_driver_alert_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <!-- Botón recalcular ruta -->
+    <Button
+        android:id="@+id/btn_driver_reroute"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:text="En ruta"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#2E7D32"
+        android:enabled="false"
+        android:letterSpacing="0.03"
+        android:layout_marginTop="4dp" />
+
+    <!-- Mapa -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.mapbox.maps.MapView
+            android:id="@+id/mapView_driver"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ProgressBar
+            android:id="@+id/progress_driver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- Panel de setup (oculto) -->
+        <LinearLayout
+            android:id="@+id/layout_driver_setup"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#CCFAF6F1"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/et_driver_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tu nombre completo"
+                android:textColor="#3B2010"
+                android:textColorHint="#A08060"
+                android:padding="14dp"
+                android:inputType="textPersonName"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_input_field" />
+
+            <Button
+                android:id="@+id/btn_start_tracking"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="INICIAR TRACKING"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#5C3317"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

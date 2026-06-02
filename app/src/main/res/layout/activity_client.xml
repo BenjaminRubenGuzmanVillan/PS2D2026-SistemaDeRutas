@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#FAF6F1">
+
+    <!-- Mapa oscuro (sin cambios) -->
+    <com.mapbox.maps.MapView
+        android:id="@+id/mapView_client"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Header flotante (blanco, estilo 4 Brothers) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_client_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hola, Cliente"
+                android:textSize="15sp"
+                android:textColor="#3B2010"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_client_driver_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Buscando choferes..."
+                android:textSize="11sp"
+                android:textColor="#A08060"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Botón cerrar sesión (icono marrón) -->
+        <ImageButton
+            android:id="@+id/btn_client_logout"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="Cerrar sesión"
+            app:tint="#5C3317" />
+    </LinearLayout>
+
+    <!-- Botón de recálculo (marrón, estilo primario) -->
+    <Button
+        android:id="@+id/btn_client_reroute"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="🔄 Recalcular ruta"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:backgroundTint="#5C3317"
+        app:cornerRadius="24dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:elevation="8dp" />
+
+    <!-- Panel inferior con lista de rutas (estilo tarjeta blanca) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RUTAS DISPONIBLES"
+            android:textSize="9sp"
+            android:textColor="#A08060"
+            android:textAllCaps="true"
+            android:letterSpacing="0.06"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <ProgressBar
+            android:id="@+id/progress_client_routes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_client_routes_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No hay rutas disponibles"
+            android:textAlignment="center"
+            android:padding="16dp"
+            android:textColor="#A08060"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_client_routes"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:nestedScrollingEnabled="true" />
+    </LinearLayout>
+
+    <!-- Panel de detalle de ruta (tarjeta blanca) -->
+    <LinearLayout
+        android:id="@+id/layout_route_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/tv_detail_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nombre ruta"
+                android:textSize="16sp"
+                android:textColor="#3B2010"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_close_detail"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="Cerrar"
+                app:tint="#5C3317" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_detail_driver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🚘 Conductor"
+            android:textSize="13sp"
+            android:textColor="#5C3317" />
+
+        <TextView
+            android:id="@+id/tv_detail_client"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cliente: —"
+            android:textSize="13sp"
+            android:textColor="#A08060" />
+
+        <TextView
+            android:id="@+id/tv_detail_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Duración: —"
+            android:textSize="13sp"
+            android:textColor="#FF6D00"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tv_detail_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Estado: —"
+            android:textSize="13sp"
+            android:textColor="#5C3317" />
+
+        <TextView
+            android:id="@+id/tv_detail_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fecha: —"
+            android:textSize="11sp"
+            android:textColor="#A08060" />
+    </LinearLayout>
+
+    <!-- Panel de info del chofer (tarjeta blanca) -->
+    <LinearLayout
+        android:id="@+id/layout_driver_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/tv_info_driver_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nombre del chofer"
+                android:textSize="16sp"
+                android:textColor="#3B2010"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_close_info"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="Cerrar"
+                app:tint="#5C3317" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_info_driver_phone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📞 —"
+            android:textSize="12sp"
+            android:textColor="#A08060"
+            android:layout_marginBottom="8dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="#D4BC9A"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RUTA ASIGNADA"
+            android:textSize="9sp"
+            android:textColor="#A08060"
+            android:textAllCaps="true"
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tv_info_route_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🗺️ —"
+            android:textSize="14sp"
+            android:textColor="#5C3317"
+            android:layout_marginBottom="4dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_info_route_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="12sp"
+                android:textColor="#A08060"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/tv_info_route_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="12sp"
+                android:textColor="#FF6D00"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

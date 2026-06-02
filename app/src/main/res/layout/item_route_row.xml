@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:minHeight="52dp"
+        android:background="?android:attr/selectableItemBackground">
+
+    <!-- Route icon box -->
+
+
+    <!-- Route name + subtitle -->
+    <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="8dp">
+
+        <TextView
+                android:id="@+id/tv_route_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ruta Norte — R01"
+                android:textSize="11sp"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="sans-serif-medium" />
+
+        <TextView
+                android:id="@+id/tv_route_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unidad 07 · ETA 14:35"
+                android:textSize="9sp"
+                android:textColor="@color/text_hint"
+                android:layout_marginTop="1dp" />
+    </LinearLayout>
+
+    <!-- Status pill -->
+    <TextView
+            android:id="@+id/tv_route_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="En curso"
+            android:textSize="9sp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="7dp"
+            android:paddingEnd="7dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/status_active_text"
+            android:background="@drawable/bg_pill_active" />
+
+    <!-- Divider at bottom -->
+    <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="@color/border"
+            android:layout_gravity="bottom" />
+
+</LinearLayout>

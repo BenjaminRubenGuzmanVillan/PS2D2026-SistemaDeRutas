@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="16dp">
+
+    <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre de la geocerca:"
+            android:layout_marginBottom="8dp"/>
+
+    <EditText
+            android:id="@+id/etNombreGeocerca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ej: Mi Zona, Parque, etc."
+            android:inputType="textCapWords"
+            android:maxLines="1"/>
+
+    <TextView
+            android:id="@+id/tvInfoGeocerca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="12sp"
+            android:textStyle="italic"/>
+
+</LinearLayout>

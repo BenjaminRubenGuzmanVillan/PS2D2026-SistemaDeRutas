@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores de la app -->
+    <color name="text_secondary">#CCCCCC</color>
+    <color name="text_hint">#666666</color>
+
+    <color name="accent_blue_light">#3b82f6</color>
+
+
+
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="whiteinwhite">#F5F5F5</color>
+    <color name="morado">#9C27B0</color>
+
+    <color name="bg_app">#121212</color>          <!-- Fondo general -->
+    <color name="bg_surface">#1E1E1E</color>      <!-- Fondo de la barra y tarjetas -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_muted">#BDBDBD</color>
+    <color name="accent_blue">#2196F3</color>
+    <color name="accent_blue_text">#64B5F6</color>
+    <color name="border">#333333</color>
+    <color name="status_active_text">#4CAF50</color>
+    <color name="status_warn_text">#FF9800</color>
+
+    <color name="bg_card">#151929</color>
+    <color name="bg_input">#1A2236</color>
+
+
+    <color name="status_active_bg">#14532D</color>
+    <color name="status_info_text">#93C5FD</color>
+    <color name="status_info_bg">#1E3A5F</color>
+
+
+    <color name="btn_primary">#5C3317</color>
+    <color name="btn_secondary">#FAF6F1</color>
+    <color name="text_light">#FAF6F1</color>
+    <color name="text_primary_dark">#3B2010</color>
+    <color name="nav_active">#5C3317</color>
+    <color name="nav_inactive">#A08060</color>
+
+</resources>

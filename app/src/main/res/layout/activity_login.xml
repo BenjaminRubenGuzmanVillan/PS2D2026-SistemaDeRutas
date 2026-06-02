@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    PANTALLA: Login — estilo 4 Brothers
+    activity_login.xml
+
+    Colores del tema:
+      Fondo:         #FAF6F1  (crema cálido)
+      Acento marrón: #5C3317
+      Texto oscuro:  #3B2010
+      Borde campo:   #C4A882
+      Hint texto:    #A08060
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF6F1"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:paddingTop="72dp"
+        android:paddingBottom="40dp">
+
+        <!-- ── Logo: número "4" grande ── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Deep"
+            android:textSize="64sp"
+            android:textColor="#5C3317"
+            android:fontFamily="serif"
+            android:lineSpacingMultiplier="0.85"
+            android:layout_marginBottom="0dp" />
+
+        <!-- ── Logo: "Brothers" ── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fisgoneo"
+            android:textSize="32sp"
+            android:textColor="#5C3317"
+            android:fontFamily="serif"
+            android:layout_marginBottom="8dp" />
+
+        <!-- ── Subtítulo ── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INICIAR SESIÓN"
+            android:textSize="12sp"
+            android:textColor="#5C3317"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.15"
+            android:layout_marginBottom="36dp" />
+
+        <!-- ── Campo: Correo electrónico ── -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxCornerRadiusTopStart="30dp"
+            app:boxCornerRadiusTopEnd="30dp"
+            app:boxCornerRadiusBottomStart="30dp"
+            app:boxCornerRadiusBottomEnd="30dp"
+            app:boxStrokeColor="#C4A882"
+            app:boxBackgroundColor="#FFFFFF"
+            app:hintTextColor="#A08060"
+            app:startIconDrawable="@android:drawable/ic_dialog_email"
+            app:startIconTint="#C4A882">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Correo electrónico"
+                android:inputType="textEmailAddress"
+                android:textSize="14sp"
+                android:textColor="#3B2010"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ── Campo: Contraseña ── -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxCornerRadiusTopStart="30dp"
+            app:boxCornerRadiusTopEnd="30dp"
+            app:boxCornerRadiusBottomStart="30dp"
+            app:boxCornerRadiusBottomEnd="30dp"
+            app:boxStrokeColor="#C4A882"
+            app:boxBackgroundColor="#FFFFFF"
+            app:hintTextColor="#A08060"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#C4A882"
+            app:startIconDrawable="@android:drawable/ic_lock_lock"
+            app:startIconTint="#C4A882">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contraseña"
+                android:inputType="textPassword"
+                android:textSize="14sp"
+                android:textColor="#3B2010"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ── ¿Olvidaste tu contraseña? ── -->
+        <TextView
+            android:id="@+id/tvForgotPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Olvidaste tu contraseña?"
+            android:textSize="12sp"
+            android:textColor="#5C3317"
+            android:layout_gravity="end"
+            android:layout_marginBottom="28dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:background="?android:attr/selectableItemBackground" />
+
+        <!-- ── Botón primario: INICIAR SESIÓN ── -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="INICIAR SESIÓN →"
+            android:textSize="13sp"
+            android:textColor="#FAF6F1"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#5C3317"
+            android:layout_marginBottom="14dp"
+            app:cornerRadius="30dp" />
+
+        <!-- ── Separador ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0.8dp"
+                android:layout_weight="1"
+                android:background="#D4BC9A" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  o  "
+                android:textSize="11sp"
+                android:textColor="#A08060" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0.8dp"
+                android:layout_weight="1"
+                android:background="#D4BC9A" />
+        </LinearLayout>
+
+        <!-- ── Botón secundario: REGISTRARME ── -->
+        <Button
+            android:id="@+id/btnGoToSignup"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="REGISTRARME"
+            android:textSize="13sp"
+            android:textColor="#5C3317"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#FAF6F1"
+            android:layout_marginBottom="24dp"
+            app:cornerRadius="30dp"
+            app:strokeColor="#5C3317"
+            app:strokeWidth="1.5dp" />
+
+        <!-- ── Texto de pie ── -->
+        <TextView
+            android:id="@+id/tvGoToSignup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No tienes cuenta? REGÍSTRATE"
+            android:textSize="12sp"
+            android:textColor="#5C3317"
+            android:padding="6dp"
+            android:background="?android:attr/selectableItemBackground" />
+
+    </LinearLayout>
+</ScrollView>

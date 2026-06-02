@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1058456217783",
+    "project_id": "mapbox-tracker",
+    "storage_bucket": "mapbox-tracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1058456217783:android:dd1798462f8d93fff30532",
+        "android_client_info": {
+          "package_name": "com.example.mapbox"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4R0ErgWhtcLAL5_1aJ1cCKBfxZZR-Zjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

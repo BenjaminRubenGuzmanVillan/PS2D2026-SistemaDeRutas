@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">MapBox Rastreo</string>
+    <string name="map_title">MapBox Rastreo</string>
+    <string name="map_subtitle">Sigue tu ruta</string>
+    <string name="map_unidades_activas">Pedidos activos</string>
+    <string name="map_search_hint">Buscar ruta...</string>
+    <string name="mapbox_attribution">© Mapbox</string>
+
+
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_mapa">Mapa</string>
+    <string name="nav_rutas">Rutas</string>
+    <string name="nav_alertas">Alertas</string>
+    <string name="nav_conductores">Conductores</string>
+
+    <string name="label_rutas_activas">RUTAS ACTIVAS</string>
+    <string name="stat_eficiencia">Eficiencia</string>
+    <string name="stat_rutas">En rutas</string>
+    <string name="stat_retrasados">Retrasados</string>
+    <string name="stat_completadas">Completadas</string>
+
+
+
+</resources>

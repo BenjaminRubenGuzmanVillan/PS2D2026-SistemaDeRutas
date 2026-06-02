@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ITEM: Fila de vehículo en la lista debajo del mapa
+    item_vehicle_row.xml
+    Used by: VehicleListAdapter (rv_vehicles in activity_map.xml)
+-->
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp"
+        android:minHeight="48dp"
+        android:background="?android:attr/selectableItemBackground">
+
+    <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="8dp">
+
+        <TextView
+                android:id="@+id/tv_vehicle_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unidad 07 — Ruta Norte"
+                android:textSize="10sp"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="sans-serif-medium" />
+
+        <TextView
+                android:id="@+id/tv_vehicle_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Carlos M. · hace 1 min"
+                android:textSize="9sp"
+                android:textColor="@color/text_hint"
+                android:layout_marginTop="1dp" />
+    </LinearLayout>
+
+    <!-- Speed badge -->
+    <TextView
+            android:id="@+id/tv_vehicle_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="62 km/h"
+            android:textSize="9sp"
+            android:textColor="@color/status_info_text"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:background="@drawable/bg_pill_info" />
+
+    <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="@color/border"
+            android:layout_gravity="bottom" />
+
+</LinearLayout>

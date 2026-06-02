@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    PANTALLA: Bienvenida / Splash — estilo 4 Brothers
+    activity_welcome.xml
+    (Pantalla inicial con los dos botones: Iniciar sesión / Registrarme)
+-->
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#FAF6F1"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp">
+
+    <!-- ── Espaciador superior ── -->
+    <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+    <!-- ── Logo: número "4" grande ── -->
+    <TextView
+        android:layout_width="235dp"
+        android:layout_height="wrap_content"
+        android:text=" Deep"
+        android:textSize="80sp"
+        android:textColor="#5C3317"
+        android:fontFamily="serif"
+        android:lineSpacingMultiplier="0.85"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- ── Logo: "Brothers" ── -->
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fisgoneo"
+            android:textSize="40sp"
+            android:textColor="#5C3317"
+            android:fontFamily="serif"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp" />
+
+    <!-- ── Subtítulo ── -->
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bienvenido a Fisgoneo"
+            android:textSize="14sp"
+            android:textColor="#A08060"
+            android:fontFamily="sans-serif"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="60dp" />
+
+    <!-- ── Espaciador medio ── -->
+    <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+    <!-- ── Botón primario: INICIAR SESIÓN ── -->
+    <Button
+            android:id="@+id/btnWelcomeLogin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="INICIAR SESIÓN →"
+            android:textSize="13sp"
+            android:textColor="#FAF6F1"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#5C3317"
+            android:layout_marginBottom="16dp"
+            app:cornerRadius="30dp" />
+
+    <!-- ── Botón secundario: REGISTRARME ── -->
+    <Button
+            android:id="@+id/btnWelcomeRegister"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="REGISTRARME"
+            android:textSize="13sp"
+            android:textColor="#5C3317"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#FAF6F1"
+            android:layout_marginBottom="48dp"
+            app:cornerRadius="30dp"
+            app:strokeColor="#5C3317"
+            app:strokeWidth="1.5dp" />
+
+</LinearLayout>

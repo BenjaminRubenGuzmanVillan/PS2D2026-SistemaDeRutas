@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_route_detail.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAF6F1">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp" android:paddingEnd="13dp"
+        android:paddingTop="12dp" android:paddingBottom="9dp"
+        android:background="#FFFFFF" android:elevation="2dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="32dp" android:layout_height="32dp"
+            android:src="@android:drawable/ic_media_previous"
+            android:padding="4dp"
+            app:tint="#5C3317"
+            android:contentDescription="Volver"
+            android:background="?android:attr/selectableItemBackground" />
+
+        <TextView
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Detalle de ruta"
+            android:textSize="13sp" android:textColor="#3B2010"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#D4BC9A" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ProgressBar
+                android:id="@+id/progress_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <!-- ── Tarjeta info ruta ──────────────────────────────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_bordered"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tv_detail_route_name"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Nombre de ruta"
+                    android:textSize="18sp" android:textColor="#3B2010"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/tv_detail_route_duration"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textSize="13sp" android:textColor="#3B2010"
+                    android:layout_marginBottom="4dp" />
+
+                <!-- ETA por tramos -->
+                <TextView
+                    android:id="@+id/tv_detail_eta_info"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="11sp" android:textColor="#5C3317"
+                    android:fontFamily="monospace"
+                    android:background="#FFF3E0"
+                    android:padding="8dp"
+                    android:layout_marginTop="4dp" android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tv_detail_route_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Estado: Activa"
+                    android:textSize="12sp" android:textColor="#5C3317"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tv_detail_route_vehicle"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Vehículo: AUTO"
+                    android:textSize="12sp" android:textColor="#A08060"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tv_detail_route_points"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Puntos: 0"
+                    android:textSize="12sp" android:textColor="#A08060"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tv_detail_route_date"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Fecha: —"
+                    android:textSize="12sp" android:textColor="#A08060" />
+
+                <!-- Countdown reruteo temporal -->
+                <TextView
+                    android:id="@+id/tv_countdown"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="12sp" android:textColor="#D2691E"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ── Choferes asignados ─────────────────────────────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_bordered"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CHOFERES ASIGNADOS"
+                    android:textSize="10sp" android:textColor="#A08060"
+                    android:textAllCaps="true" android:letterSpacing="0.08"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView
+                    android:id="@+id/tv_no_drivers_assigned"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Sin choferes asignados aún"
+                    android:textSize="12sp" android:textColor="#A08060"
+                    android:visibility="visible" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_assigned_drivers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ── Agregar chofer ─────────────────────────────────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_bordered"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="AGREGAR CHOFER"
+                    android:textSize="10sp" android:textColor="#A08060"
+                    android:textAllCaps="true" android:letterSpacing="0.08"
+                    android:layout_marginBottom="8dp" />
+
+                <Spinner
+                    android:id="@+id/spinner_drivers"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_button_outline"
+                    android:paddingStart="12dp"
+                    android:layout_marginBottom="12dp" />
+
+                <Button
+                    android:id="@+id/btn_assign_driver"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:text="ASIGNAR CHOFER"
+                    android:textColor="#FAF6F1"
+                    android:backgroundTint="#5C3317"
+                    app:cornerRadius="24dp" />
+            </LinearLayout>
+
+            <!-- ── Cambiar estado ─────────────────────────────────────────── -->
+            <Button
+                android:id="@+id/btn_change_status"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="CAMBIAR ESTADO"
+                android:textColor="#5C3317"
+                android:backgroundTint="#FAF6F1"
+                app:cornerRadius="24dp"
+                app:strokeColor="#5C3317"
+                app:strokeWidth="1.5dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- ── Borrar ruta ─────────────────────────────────────────────── -->
+            <Button
+                android:id="@+id/btn_delete_route"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="BORRAR RUTA"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#B71C1C"
+                app:cornerRadius="24dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- ── Panel de reruteo (visible cuando llega desde alerta) ───── -->
+            <LinearLayout
+                android:id="@+id/layout_reroute_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFF3E0"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="SOLICITUD DE RERUTEO"
+                    android:textSize="10sp" android:textColor="#5C3317"
+                    android:textAllCaps="true" android:letterSpacing="0.08"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView
+                    android:id="@+id/tv_reroute_driver"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#3B2010"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tv_reroute_reason"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="12sp" android:textColor="#3B2010"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tv_reroute_location"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="11sp" android:textColor="#A08060"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Análisis de IA -->
+                <TextView
+                    android:id="@+id/tv_reroute_ai_analysis"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="12sp" android:textColor="#3B2010"
+                    android:background="#FFFFFF"
+                    android:padding="10dp"
+                    android:layout_marginBottom="10dp" />
+
+                <ProgressBar
+                    android:id="@+id/progress_reroute"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:visibility="gone" />
+
+                <!-- Botones Aprobar / Rechazar -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <Button
+                        android:id="@+id/btn_approve_reroute"
+                        android:layout_width="0dp" android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:text="✅ Aprobar"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#2E7D32"
+                        android:layout_marginEnd="6dp"
+                        app:cornerRadius="23dp" />
+
+                    <Button
+                        android:id="@+id/btn_reject_reroute"
+                        android:layout_width="0dp" android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:text="❌ Rechazar"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#D2691E"
+                        android:layout_marginStart="6dp"
+                        app:cornerRadius="23dp" />
+                </LinearLayout>
+
+                <!-- Botón cerrar (visible cuando ya fue procesado) -->
+                <Button
+                    android:id="@+id/btn_close_reroute"
+                    android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:text="Cerrar"
+                    android:textSize="12sp"
+                    android:textColor="#5C3317"
+                    android:backgroundTint="#FAF6F1"
+                    android:layout_gravity="center_horizontal"
+                    android:visibility="gone"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="#5C3317"
+                    app:strokeWidth="1dp" />
+            </LinearLayout>
+
+            <!-- ── Historial de eventos ───────────────────────────────────── -->
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="HISTORIAL DE EVENTOS"
+                android:textSize="9sp" android:textColor="#A08060"
+                android:textAllCaps="true" android:letterSpacing="0.06"
+                android:fontFamily="sans-serif-medium"
+                android:paddingBottom="6dp" android:paddingTop="4dp" />
+
+            <TextView
+                android:id="@+id/tv_no_history"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Sin eventos registrados"
+                android:textAlignment="center"
+                android:padding="16dp"
+                android:textColor="#A08060"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_route_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="16dp"
+                android:clipToPadding="false" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

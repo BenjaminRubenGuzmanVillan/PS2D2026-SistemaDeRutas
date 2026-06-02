@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:background="@drawable/bg_card_bordered"
+    android:layout_margin="4dp">
+
+    <TextView
+        android:id="@+id/tv_route_name_map"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Nombre de la ruta"
+        android:textColor="#3B2010"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium" />
+
+    <TextView
+        android:id="@+id/tv_route_status_map"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Activa"
+        android:textSize="12sp"
+        android:textColor="#5C3317"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:background="@drawable/bg_pill_active" />
+
+</LinearLayout>

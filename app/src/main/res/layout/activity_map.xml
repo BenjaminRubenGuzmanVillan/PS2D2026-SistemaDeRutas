@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:mapbox="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:background="#FAF6F1"
+    tools:context=".MapActivity">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="9dp"
+        android:background="#FFFFFF"
+        android:elevation="2dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/map_title"
+                android:textSize="13sp"
+                android:textColor="#3B2010"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_map_units_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/map_subtitle"
+                android:textSize="9sp"
+                android:textColor="#A08060"
+                android:layout_marginTop="1dp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_map_layers"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@android:drawable/ic_menu_mapmode"
+            app:tint="#A08060"
+            android:contentDescription="Capas del mapa" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="#D4BC9A" />
+
+    <!-- Mapa -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="280dp">
+
+        <com.mapbox.maps.MapView
+            android:id="@+id/mapView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            mapbox:mapbox_styleUri="mapbox://styles/mapbox/dark-v11"
+            mapbox:mapbox_cameraTargetLat="-16.5"
+            mapbox:mapbox_cameraTargetLng="-68.15"
+            mapbox:mapbox_cameraZoom="12.0" />
+
+        <!-- Search -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_margin="8dp"
+            android:layout_gravity="top|start"
+            android:layout_marginEnd="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:background="@drawable/bg_input_field">
+
+            <ImageView
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:src="@android:drawable/ic_search_category_default"
+                app:tint="#A08060"
+                android:contentDescription="Buscar" />
+
+            <EditText
+                android:id="@+id/et_map_search"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:hint="@string/map_search_hint"
+                android:textSize="9sp"
+                android:textColorHint="#A08060"
+                android:textColor="#3B2010"
+                android:paddingStart="5dp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:imeOptions="actionSearch" />
+        </LinearLayout>
+
+        <!-- Zoom controls -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/btn_zoom_in"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textSize="14sp"
+                android:textColor="#5C3317"
+                android:gravity="center"
+                android:background="@drawable/bg_mapbox_ctrl" />
+
+            <TextView
+                android:id="@+id/btn_zoom_out"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="−"
+                android:textSize="14sp"
+                android:textColor="#5C3317"
+                android:gravity="center"
+                android:background="@drawable/bg_mapbox_ctrl"
+                android:layout_marginTop="3dp" />
+
+            <ImageView
+                android:id="@+id/btn_my_location"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_mylocation"
+                app:tint="#5C3317"
+                android:background="@drawable/bg_mapbox_ctrl"
+                android:padding="3dp"
+                android:layout_marginTop="3dp"
+                android:contentDescription="Mi ubicación" />
+        </LinearLayout>
+
+        <!-- FAB (nuevo) -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_add_route"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:src="@android:drawable/ic_input_add"
+            app:tint="#FAF6F1"
+            app:backgroundTint="#5C3317" />
+
+        <!-- Attribution -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="6dp"
+            android:text="@string/mapbox_attribution"
+            android:textSize="8sp"
+            android:textColor="#A08060" />
+    </FrameLayout>
+
+    <!-- Lista de rutas -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="RUTAS GUARDADAS"
+        android:textSize="9sp"
+        android:textColor="#A08060"
+        android:textAllCaps="true"
+        android:letterSpacing="0.06"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="13dp"
+        android:paddingEnd="13dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="5dp" />
+
+    <ProgressBar
+        android:id="@+id/progress_map_routes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tv_map_routes_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hay rutas guardadas"
+        android:textAlignment="center"
+        android:padding="32dp"
+        android:textColor="#A08060"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_vehicles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:nestedScrollingEnabled="false"
+        tools:listitem="@layout/item_route_card"
+        tools:itemCount="2" />
+
+    <!-- Panel de información del conductor -->
+    <LinearLayout
+        android:id="@+id/layout_driver_info_map"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E1E2E"
+        android:padding="12dp"
+        android:elevation="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_info_driver_name_map"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Conductor"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_close_info_map"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:background="?android:attr/selectableItemBackground"
+                app:tint="#FFFFFF"
+                android:contentDescription="Cerrar" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_info_driver_phone_map"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Teléfono: —"
+            android:textSize="12sp"
+            android:textColor="#A08060"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tv_info_route_name_map"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ruta: —"
+            android:textSize="12sp"
+            android:textColor="#FF6D00"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tv_info_route_duration_map"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Duración: —"
+            android:textSize="11sp"
+            android:textColor="#A08060"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tv_info_route_status_map"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Estado: —"
+            android:textSize="11sp"
+            android:textColor="#A08060"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Bottom Navigation -->
+    <include layout="@layout/component_bottom_nav"
+        android:id="@+id/bottom_nav" />
+</LinearLayout>
